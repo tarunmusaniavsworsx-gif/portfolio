@@ -1,4 +1,4 @@
-# Ananya Rao Architecture — Next.js
+# Architecture — Next.js
 
 This is a Next.js 15 (App Router) port of the original TanStack Start project.
 
