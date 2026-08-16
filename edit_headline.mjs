@@ -1,0 +1,12 @@
+import * as XLSX from "xlsx";
+import { readFileSync } from "fs";
+const path = "cmsfiles/Homepage.xlsx";
+const buf = readFileSync(path);
+const wb = XLSX.read(buf, { type: "buffer" });
+const sheet = wb.Sheets["Hero"];
+const rows = XLSX.utils.sheet_to_json(sheet);
+rows[0].headline = process.argv[2];
+const newSheet = XLSX.utils.json_to_sheet(rows);
+wb.Sheets["Hero"] = newSheet;
+XLSX.writeFile(wb, path);
+console.log("wrote:", process.argv[2]);
